@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모바일 청첩장</title>
+  <meta name="description" content="결혼식에 초대합니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. 인트로 -->
+  <header class="intro" id="intro">
+    <img class="intro__img" src="image/07.png" alt="신랑과 신부의 대표 사진">
+    <div class="intro__text">
+      <p class="intro__corner intro__corner--l" data-groom>신랑 OOO</p>
+      <p class="intro__corner intro__corner--r" data-bride>신부 OOO</p>
+      <h1 class="intro__title">우리,<br>결혼합니다</h1>
+      <div class="intro__bottom">
+        <p class="intro__date" data-date-text>2027년 5월 15일 토요일 오후 2시</p>
+        <p class="intro__venue" data-venue>OO웨딩홀</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 인사말 -->
+    <section class="section" id="greeting">
+      <div class="container">
+        <h2 class="section__title">초대합니다</h2>
+        <p class="greeting" data-greeting>
+          서로의 하루를 궁금해하던 두 사람이<br>
+          이제 같은 길을 함께 걸으려 합니다.<br><br>
+          카페 창가에서 나누던 소소한 웃음이<br>
+          평생의 약속이 되는 날,<br>
+          귀한 걸음으로 자리를 빛내 주시면<br>
+          더없는 기쁨으로 간직하겠습니다.
+        </p>
+        <p class="greeting__names"><span data-groom>신랑 OOO</span> · <span data-bride>신부 OOO</span></p>
+      </div>
+    </section>
+
+    <!-- 3. 갤러리 (캐러셀) -->
+    <section class="section section--alt" id="gallery">
+      <div class="container container--wide">
+        <h2 class="section__title">갤러리</h2>
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="사진 갤러리" tabindex="0">
+          <div class="carousel__stage">
+            <ul class="carousel__track" id="carouselTrack">
+              <li class="carousel__slide"><img src="image/01.png" alt="갤러리 사진 1"></li>
+              <li class="carousel__slide"><img src="image/02.png" alt="갤러리 사진 2"></li>
+              <li class="carousel__slide"><img src="image/03.png" alt="갤러리 사진 3"></li>
+              <li class="carousel__slide"><img src="image/04.png" alt="갤러리 사진 4"></li>
+              <li class="carousel__slide"><img src="image/05.png" alt="갤러리 사진 5"></li>
+              <li class="carousel__slide"><img src="image/06.png" alt="갤러리 사진 6"></li>
+              <li class="carousel__slide"><img src="image/07.png" alt="갤러리 사진 7"></li>
+            </ul>
+            <button class="carousel__btn carousel__btn--prev" id="prevBtn" type="button" aria-label="이전 사진">&#8249;</button>
+            <button class="carousel__btn carousel__btn--next" id="nextBtn" type="button" aria-label="다음 사진">&#8250;</button>
+          </div>
+          <p class="carousel__count" id="carouselCount" aria-live="polite">1 / 7</p>
+          <div class="carousel__dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 영상 -->
+    <section class="section" id="video">
+      <div class="container container--wide">
+        <h2 class="section__title">우리의 이야기</h2>
+        <div class="video">
+          <video controls preload="metadata" playsinline poster="video/poster.jpg">
+            <source src="video/wedding.mp4" type="video/mp4">
+            이 브라우저에서는 영상을 재생할 수 없습니다.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 예식 일시·장소 -->
+    <section class="section section--alt" id="info">
+      <div class="container">
+        <h2 class="section__title">예식 안내</h2>
+        <div class="dday" aria-live="polite">
+          <p class="dday__label">예식까지</p>
+          <p class="dday__num" id="ddayNum">D-0</p>
+        </div>
+        <dl class="info">
+          <div><dt>일시</dt><dd data-date-text>2027년 5월 15일 토요일 오후 2시</dd></div>
+          <div><dt>장소</dt><dd data-venue>OO웨딩홀</dd></div>
+          <div><dt>주소</dt><dd data-address>주소 미정</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button class="share-btn" id="shareBtn" type="button">청첩장 공유하기</button>
+    <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
+    <p><span data-groom>신랑 OOO</span> &amp; <span data-bride>신부 OOO</span></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
